@@ -22,7 +22,7 @@ _DURATION_PATTERN = re.compile(
     re.IGNORECASE,
 )
 _EMAIL_RECIPIENT_PATTERN = re.compile(
-    r"\b(?:email|reply to|message|send to)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b"
+    r"\b(?:email(?:\s+to)?|reply\s+to|message|send\s+to)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b"
 )
 _LOCATION_PATTERN = re.compile(
     r"\b(?:reach|at|arrive at|in)\s+(campus|office|home|store|lab)\b",

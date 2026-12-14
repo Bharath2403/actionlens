@@ -13,14 +13,15 @@ class ActionLensParserTests(unittest.TestCase):
     def test_fuses_ocr_and_voice_into_calendar_and_email_automations(self) -> None:
         item = fuse_capture_to_action(
             ocr_text="Submit quarterly budget\nConfirm vendor quotes",
-            voice_text="Schedule 45 minutes by Friday and email Alex",
+            voice_text="Schedule 45 minutes by Friday and draft an email to Alex",
         )
         self.assertEqual(item.title, "Submit quarterly budget")
         self.assertEqual(item.due_hint, "friday")
         self.assertEqual(item.duration_minutes, 45)
-        kinds = [a.kind for a in item.automations]
-        self.assertIn("calendar_event", kinds)
-        self.assertIn("email_draft", kinds)
+        by_kind = {a.kind: a for a in item.automations}
+        self.assertIn("calendar_event", by_kind)
+        self.assertIn("email_draft", by_kind)
+        self.assertEqual(by_kind["email_draft"].payload["to"], "Alex")
 
     def test_location_trigger_and_flip_to_focus_modes(self) -> None:
         desk_task = fuse_capture_to_action(
