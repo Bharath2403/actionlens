@@ -34,34 +34,34 @@ ActionLens follows a **local-first, layered mobile architecture** with zero requ
 
 ```mermaid
 flowchart TD
-    subgraph UI["Presentation & UX Layer"]
-        U1["Capture Viewfinder + Mic"]
+    subgraph UI["Presentation and UX Layer"]
+        U1["Capture Viewfinder and Mic"]
         U2["One-Tap Automation Sheet"]
         U3["Context-Aware Task Queue"]
         U4["Flip-to-Focus Timer View"]
     end
 
     subgraph CAP["Multimodal Capture Layer"]
-        C1["CameraX + ML Kit Offline OCR"]
+        C1["CameraX and ML Kit Offline OCR"]
         C2["On-Device Speech-to-Text"]
     end
 
-    subgraph AI["On-Device AI & Fusion Engine"]
+    subgraph AI["On-Device AI Fusion Engine"]
         A1["Multimodal Prompt Builder"]
-        A2["Local SLM / Gemini Nano + Deterministic Fallback"]
+        A2["Local SLM and Rule Fallback"]
         A3["JSON Schema Validator"]
     end
 
-    subgraph CTX["Sensor & Context Engine"]
-        S1["Accelerometer + Proximity (Flip Detector)"]
-        S2["Activity Recognition (Walking vs Stationary)"]
-        S3["Geofence Monitor (Campus / Office / Home)"]
-        S4["Context Router & Focus Controller"]
+    subgraph CTX["Sensor and Context Engine"]
+        S1["Accelerometer and Proximity"]
+        S2["Activity Recognition"]
+        S3["Geofence Monitor"]
+        S4["Context Router and Focus Controller"]
     end
 
-    subgraph DATA["Local Persistence & OS Integration"]
-        D1["Encrypted SQLite / Room DB"]
-        D2["Android Native Intents (Calendar / Email / SMS)"]
+    subgraph DATA["Local Storage and OS Intents"]
+        D1["Encrypted SQLite Room DB"]
+        D2["Android Calendar and Email Intents"]
         D3["Local Notification Scheduler"]
     end
 
@@ -69,7 +69,9 @@ flowchart TD
     U1 --> C2
     C1 --> A1
     C2 --> A1
-    A1 --> A2 --> A3 --> D1
+    A1 --> A2
+    A2 --> A3
+    A3 --> D1
     A3 --> U2
     S1 --> S4
     S2 --> S4
@@ -91,20 +93,20 @@ How a single photo + spoken sentence turns into structured tasks and one-tap aut
 ```mermaid
 sequenceDiagram
     actor User
-    participant Cam as "Camera & Mic"
-    participant OCR as "ML Kit OCR / STT"
-    participant AI as "On-Device AI Fusion"
-    participant DB as "SQLite Memory"
-    participant OS as "OS Native Intents"
+    participant Cam as Camera and Mic
+    participant OCR as ML Kit OCR and STT
+    participant AI as On-Device AI Fusion
+    participant DB as SQLite Memory
+    participant OS as OS Native Intents
 
-    User->>Cam: Snap note + say "Schedule 45m Friday & email Alex"
-    Cam->>OCR: Raw image frame + audio stream
-    OCR->>AI: Extracted text + voice transcript
-    AI->>AI: Fuse intent, extract due date, duration, recipient & context
-    AI->>DB: Save ActionItem + AutomationIntents locally
+    User->>Cam: Snap note and say Schedule 45m Friday and email Alex
+    Cam->>OCR: Raw image frame and audio stream
+    OCR->>AI: Extracted text and voice transcript
+    AI->>AI: Fuse intent, extract due date, duration, recipient, context
+    AI->>DB: Save ActionItem and AutomationIntents locally
     AI-->>User: Show One-Tap Automation Preview Sheet
-    User->>OS: Tap "Add to Calendar" or "Open Email Draft"
-    OS-->>User: Launches pre-filled Calendar / Email app
+    User->>OS: Tap Add to Calendar or Open Email Draft
+    OS-->>User: Launches pre-filled Calendar or Email app
 ```
 
 ### Workflow B: Sensor-Driven Context & Flip-to-Focus State Machine
@@ -112,16 +114,16 @@ How physical phone behavior dynamically adapts the app without manual mode switc
 
 ```mermaid
 stateDiagram-v2
-    [*] --> DeskOverview: App Opened (Stationary)
-    DeskOverview --> OnTheGoVoice: Motion Detected (Walking)
-    OnTheGoVoice --> DeskOverview: Stopped Walking (Stationary)
+    [*] --> DeskOverview: App Opened - Stationary
+    DeskOverview --> OnTheGoVoice: Motion Detected - Walking
+    OnTheGoVoice --> DeskOverview: Stopped Walking - Stationary
 
-    DeskOverview --> LocationTriggered: Geofence Entered (Campus/Office)
-    OnTheGoVoice --> LocationTriggered: Geofence Entered (Campus/Office)
+    DeskOverview --> LocationTriggered: Geofence Entered - Campus or Office
+    OnTheGoVoice --> LocationTriggered: Geofence Entered - Campus or Office
     LocationTriggered --> DeskOverview: Reminder Acknowledged
 
-    DeskOverview --> FlipToFocus: Phone Placed Face-Down (Z-axis + Proximity)
-    FlipToFocus --> DeskOverview: Phone Picked Up (Log Focus Minutes)
+    DeskOverview --> FlipToFocus: Phone Placed Face-Down
+    FlipToFocus --> DeskOverview: Phone Picked Up - Log Focus Minutes
 ```
 
 ---
