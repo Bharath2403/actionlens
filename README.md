@@ -233,18 +233,7 @@ erDiagram
 
 ---
 
-## 6. Round 1 Rubric Alignment
-
-| Criterion | Weight | How ActionLens Delivers |
-| :--- | :---: | :--- |
-| **Innovation** | 25 | Fuses **Camera + Voice** in one gesture and binds execution to **physical phone sensors** (*Flip-to-Focus*, motion state, geofencing). |
-| **Mobile Relevance** | 25 | Purpose-built for hardware only a pocket device carries everywhere (camera, mic, accelerometer/proximity, GPS, NPU). |
-| **Feasibility** | 25 | Built on proven offline mobile SDKs (ML Kit, SpeechRecognizer, local SLM + rule fallback, SQLite, OS Intents) with working prototype code. |
-| **Real-World Impact** | 25 | Eliminates repetitive manual entry, captures away-from-desk commitments, protects deep focus, and preserves complete data privacy. |
-
----
-
-## 7. Repository Structure & Running the Prototype
+## 6. Repository Structure & Running the Prototype
 
 ```text
 actionlens/
