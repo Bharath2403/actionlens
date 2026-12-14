@@ -151,7 +151,7 @@ INDEX_HTML = """<!DOCTYPE html>
         <h1>ActionLens — Live Interactive Simulator</h1>
         <div class="sub">Test offline Camera OCR + Voice fusion and live Phone Sensor triggers</div>
       </div>
-      <a class="nav-btn" href="/deck">Open 8-Slide Pitch Deck &rarr;</a>
+      <a class="nav-btn" href="/deck">Open 7-Slide Pitch Deck &rarr;</a>
     </header>
 
     <div class="grid">

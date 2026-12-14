@@ -240,7 +240,7 @@ actionlens/
 ├── README.md                        # System architecture, workflows, UX & system design
 ├── docs/
 │   ├── PROPOSAL.md                  # Round 1 pitch summary & 24-48h MVP plan
-│   └── pitch_deck.html              # Interactive 8-slide HTML pitch deck
+│   └── pitch_deck.html              # Interactive 7-slide HTML pitch deck
 ├── prototype/
 │   └── actionlens_parser.py         # Working offline multimodal fusion & sensor engine
 └── tests/
